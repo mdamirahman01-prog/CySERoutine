@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CySE Routine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:black;
+  color:white;
+  font-family:'Rajdhani',sans-serif;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* MATRIX BACKGROUND */
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+/* HEADER */
+
+header{
+  padding:40px 20px;
+}
+
+.title{
+  font-family:'Orbitron';
+  font-size:40px;
+  font-weight:700;
+  color:#00ff9c;
+  letter-spacing:2px;
+  text-shadow:0 0 10px #00ff9c;
+}
+
+.subtitle{
+  margin-top:10px;
+  font-size:18px;
+  letter-spacing:2px;
+  opacity:.9;
+}
+
+.university{
+  margin-top:6px;
+  font-size:16px;
+  opacity:.8;
+}
+
+.dateBox{
+  margin-top:18px;
+  display:inline-block;
+  padding:10px 24px;
+  font-size:18px;
+  border:1px solid #00ff9c;
+  border-radius:12px;
+  background:rgba(0,255,156,0.15);
+  box-shadow:0 0 12px #00ff9c;
+}
+
+/* DAY BUTTONS */
+
+.days{
+  margin-top:30px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+}
+
+button{
+  font-family:'Orbitron';
+  padding:12px 26px;
+  font-size:16px;
+  border:none;
+  border-radius:10px;
+  background:#00ff9c;
+  color:black;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 15px #00ff9c;
+}
+
+/* ROUTINE CARD */
+
+.routine{
+  display:none;
+  max-width:900px;
+  margin:40px auto;
+  padding:28px;
+
+  background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(20px);
+
+  border-radius:15px;
+  border:1px solid rgba(0,255,156,0.3);
+
+  box-shadow:0 0 20px rgba(0,255,156,0.5);
+}
+
+.routine h2{
+  font-family:'Orbitron';
+  font-size:26px;
+  margin-bottom:15px;
+  color:#00ff9c;
+}
+
+/* TABLE */
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:18px;
+}
+
+th,td{
+  padding:14px;
+  border-bottom:1px solid rgba(255,255,255,0.25);
+}
+
+th{
+  font-family:'Orbitron';
+  color:#00ff9c;
+  font-size:18px;
+}
+
+td{
+  font-weight:600;
+}
+
+tr:hover{
+  background:rgba(0,255,156,0.15);
+}
+
+/* FOOTER */
+
+footer{
+  margin-top:40px;
+  font-size:16px;
+  opacity:.9;
+}
+
+footer a{
+  color:#00ff9c;
+  font-weight:600;
+  text-decoration:none;
+}
+
+footer a:hover{
+  text-decoration:underline;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+  .title{
+    font-size:30px;
+  }
+
+  table{
+    font-size:16px;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<header>
+
+<h1 class="title">Cyber Security Engineering</h1>
+
+<p class="subtitle">• Official Class Routine •</p>
+
+<p class="university">
+University of Frontier Technology, Bangladesh
+</p>
+
+<div class="dateBox">
+<span id="day"></span>,
+<span id="date"></span>
+</div>
+
+</header>
+
+<div class="days">
+
+<button onclick="toggle('sat')">Saturday</button>
+<button onclick="toggle('sun')">Sunday</button>
+<button onclick="toggle('mon')">Monday</button>
+<button onclick="toggle('tue')">Tuesday</button>
+<button onclick="toggle('wed')">Wednesday</button>
+
+</div>
+
+<!-- SATURDAY -->
+
+<div id="sat" class="routine">
+
+<h2>Saturday</h2>
+
+<table>
+
+<tr>
+<th>Time</th>
+<th>Course</th>
+<th>Room</th>
+</tr>
+
+<tr>
+<td>12:30 - 2:00</td>
+<td>HIS109</td>
+<td>MS-5001</td>
+</tr>
+
+<tr>
+<td>2:00 - 3:30</td>
+<td>SEC115</td>
+<td>RH-5002</td>
+</tr>
+
+<tr>
+<td>3:30 - 5:00</td>
+<td>CSE113</td>
+<td>MA-5002</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- SUNDAY -->
+
+<div id="sun" class="routine">
+
+<h2>Sunday</h2>
+
+<table>
+
+<tr>
+<th>Time</th>
+<th>Group A</th>
+<th>Group B</th>
+</tr>
+
+<tr>
+<td>9:00 - 11:00</td>
+<td>SEC116 (RH-1201)</td>
+<td>PROG112 (MMR-1202)</td>
+</tr>
+
+<tr>
+<td>11:00 - 1:00</td>
+<td>PROG112 (MMR-1202)</td>
+<td>SEC116 (RH-1201)</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- MONDAY -->
+
+<div id="mon" class="routine">
+
+<h2>Monday</h2>
+
+<table>
+
+<tr>
+<th>Time</th>
+<th>Course</th>
+<th>Room</th>
+</tr>
+
+<tr>
+<td>9:30 - 11:00</td>
+<td>SEC115</td>
+<td>RH-5002</td>
+</tr>
+
+<tr>
+<td>11:00 - 12:30</td>
+<td>HIS109</td>
+<td>MS-5001</td>
+</tr>
+
+<tr>
+<td>2:00 - 3:30</td>
+<td>CSE115</td>
+<td>MDK-5002</td>
+</tr>
+
+<tr>
+<td>3:30 - 5:00</td>
+<td>PROG111</td>
+<td>MMR-5002</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- TUESDAY -->
+
+<div id="tue" class="routine">
+
+<h2>Tuesday</h2>
+
+<table>
+
+<tr>
+<th>Time</th>
+<th>Course</th>
+<th>Room</th>
+</tr>
+
+<tr>
+<td>8:00 - 9:30</td>
+<td>CSE113</td>
+<td>MA-5002</td>
+</tr>
+
+<tr>
+<td>9:30 - 11:00</td>
+<td>PROG111</td>
+<td>MMR-5001</td>
+</tr>
+
+<tr>
+<td>11:00 - 12:30</td>
+<td>CSE115</td>
+<td>MDK-5001</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- WEDNESDAY -->
+
+<div id="wed" class="routine">
+
+<h2>Wednesday</h2>
+
+<table>
+
+<tr>
+<th>Time</th>
+<th>Course</th>
+<th>Room</th>
+</tr>
+
+<tr>
+<td>10:00 - 12:00</td>
+<td>CSE114 (G-A)</td>
+<td>MA-1201</td>
+</tr>
+
+<tr>
+<td>12:00 - 2:00</td>
+<td>CSE114 (G-B)</td>
+<td>MA-1201</td>
+</tr>
+
+</table>
+
+</div>
+
+<footer>
+
+<p>Made by 
+  <a href="https://www.facebook.com/amirrahman25" target="_blank">
+    Amir Rahman
+  </a>
+</p>
+
+</footer>
+
+<script>
+
+/* DAY DATE */
+
+const now = new Date();
+
+const days = [
+  "Sunday","Monday","Tuesday",
+  "Wednesday","Thursday","Friday","Saturday"
+];
+
+const months = [
+  "January","February","March","April","May",
+  "June","July","August","September",
+  "October","November","December"
+];
+
+document.getElementById("day").innerHTML = days[now.getDay()];
+
+document.getElementById("date").innerHTML =
+  now.getDate() + " " +
+  months[now.getMonth()] + " " +
+  now.getFullYear();
+
+/* ROUTINE TOGGLE */
+
+function toggle(day){
+
+  const el = document.getElementById(day);
+
+  if(el.style.display === "block"){
+    el.style.display = "none";
+  } else {
+    document.querySelectorAll(".routine").forEach(r => r.style.display = "none");
+    el.style.display = "block";
+  }
+
+}
+
+/* MATRIX */
+
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+const letters = "01";
+const fontSize = 16;
+const columns = canvas.width / fontSize;
+
+const drops = [];
+
+for(let x = 0; x < columns; x++)
+  drops[x] = 1;
+
+function draw(){
+
+  ctx.fillStyle = "rgba(0,0,0,0.05)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle = "#00ff9c";
+  ctx.font = fontSize + "px monospace";
+
+  for(let i=0; i<drops.length; i++){
+
+    const text = letters[Math.floor(Math.random()*letters.length)];
+
+    ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+    if(drops[i]*fontSize > canvas.height && Math.random()>0.975)
+      drops[i] = 0;
+
+    drops[i]++;
+
+  }
+
+}
+
+setInterval(draw,35);
+
+</script>
+
+</body>
+</html>
